@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLife Gym - Your Fitness Journey Starts Here</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #e74c3c;
+            --secondary-color: #2c3e50;
+            --accent-color: #f39c12;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header and Navigation */
+        header {
+            background-color: var(--secondary-color);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Home Section */
+            #home {
+                /* Use local image file in the same folder as index.Html. Replace with your path if different. */
+                background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('gym-interior.jpg');
+                background-repeat: no-repeat;
+                background-size: cover;
+                background-position: center;
+                /* fallback color if image is missing */
+                background-color: #222;
+                color: white;
+                text-align: center;
+                padding: 150px 0;
+                margin-top: -80px;
+            }
+
+            #home h1 {
+                font-size: 3.5rem;
+                margin-bottom: 1rem;
+            }
+
+            #home p {
+                font-size: 1.5rem;
+                margin-bottom: 2rem;
+                max-width: 700px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--secondary-color);
+        }
+
+        /* About Section */
+        #about {
+            background-color: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: var(--light-color);
+            border-radius: 10px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--secondary-color);
+            font-weight: 500;
+        }
+
+        
+        /* Membership Section */
+        #membership {
+            background-color: #f8f9fa;
+        }
+
+        .membership-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .membership-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .membership-card.featured {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .membership-card.featured::before {
+            content: 'POPULAR';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .membership-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .membership-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .membership-header {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .membership-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: white;
+        }
+
+        .membership-body {
+            padding: 2rem;
+        }
+
+        .membership-body ul {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .membership-body li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .membership-body li i {
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+
+        .membership-footer {
+            text-align: center;
+            padding-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .footer-section p, .footer-section ul {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-color);
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="#home" class="logo">
+                <i class="fas fa-dumbbell"></i> FitLife Gym
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#membership">Membership</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home">
+            <div class="container">
+                <h1>Transform Your Body, Transform Your Life</h1>
+                <p>Join FitLife Gym today and start your journey to a healthier, stronger you with our state-of-the-art facilities and expert trainers.</p>
+                <a href="#membership" class="btn">Join Now</a>
+                <a href="#about" class="btn btn-outline">Learn More</a>
+            </div>
+        </section>
+
+        
+        <!-- About Us Section -->
+        <section id="about">
+            <div class="container">
+                <div class="section-title">
+                    <h2>About Us</h2>
+                </div>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>Welcome to Fitlife Gym, where fitness meets community. Founded in 2015, we've been helping people in our community achieve their health and fitness goals for over 8 years.</p>
+                        <p>Our mission is to provide a welcoming, supportive environment where people of all fitness levels can feel comfortable pursuing their health goals. We believe that fitness is not just about physical strength, but also about mental wellness and community connection.</p>
+                        <p>At Fitlife Gym, we're more than just a place to work out – we're a family of fitness enthusiasts supporting each other on our journey to better health.</p>
+
+                        <div class="stats">
+                            <div class="stat-box">
+                                <div class="stat-number">5000+</div>
+                                <div class="stat-label">Happy Members</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-number">50+</div>
+                                <div class="stat-label">Classes Weekly</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-number">15+</div>
+                                <div class="stat-label">Expert Trainers</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-number">8</div>
+                                <div class="stat-label">Years of Excellence</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <img src="gym.jpg" alt="Gym Interior">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    
+        <!-- Membership Section -->
+        <section id="membership">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Membership Plans</h2>
+                </div>
+                <div class="membership-cards">
+                    <div class="membership-card">
+                        <div class="membership-header">
+                            <h3>Basic</h3>
+                            <div class="price">$29<span>/month</span></div>
+                        </div>
+                        <div class="membership-body">
+                            <ul>
+                                <li><i class="fas fa-check"></i> Access to gym equipment</li>
+                                <li><i class="fas fa-check"></i> 2 group classes per month</li>
+                                <li><i class="fas fa-check"></i> Free fitness assessment</li>
+                                <li><i class="fas fa-check"></i> Mobile app access</li>
+                                <li><i class="fas fa-times"></i> Personal training sessions</li>
+                                <li><i class="fas fa-times"></i> Nutrition consultation</li>
+                            </ul>
+                        </div>
+                        <div class="membership-footer">
+                            <a href="#" class="btn">Choose Plan</a>
+                        </div>
+                    </div>
+                    
+                    <div class="membership-card featured">
+                        <div class="membership-header">
+                            <h3>Premium</h3>
+                            <div class="price">$59<span>/month</span></div>
+                        </div>
+                        <div class="membership-body">
+                            <ul>
+                                <li><i class="fas fa-check"></i> Unlimited gym access</li>
+                                <li><i class="fas fa-check"></i> Unlimited group classes</li>
+                                <li><i class="fas fa-check"></i> 2 personal training sessions/month</li>
+                                <li><i class="fas fa-check"></i> Nutrition consultation</li>
+                                <li><i class="fas fa-check"></i> Priority booking</li>
+                                <li><i class="fas fa-check"></i> Guest passes (2 per month)</li>
+                            </ul>
+                        </div>
+                        <div class="membership-footer">
+                            <a href="#" class="btn">Choose Plan</a>
+                        </div>
+                    </div>
+                    
+                    <div class="membership-card">
+                        <div class="membership-header">
+                            <h3>Elite</h3>
+                            <div class="price">$99<span>/month</span></div>
+                        </div>
+                        <div class="membership-body">
+                            <ul>
+                                <li><i class="fas fa-check"></i> All Premium benefits</li>
+                                <li><i class="fas fa-check"></i> 4 personal training sessions/month</li>
+                                <li><i class="fas fa-check"></i> Custom meal plan</li>
+                                <li><i class="fas fa-check"></i> Access to exclusive facilities</li>
+                                <li><i class="fas fa-check"></i> Unlimited guest passes</li>
+                                <li><i class="fas fa-check"></i> Quarterly body composition analysis</li>
+                            </ul>
+                        </div>
+                        <div class="membership-footer">
+                            <a href="#" class="btn">Choose Plan</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#membership">Membership</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Opening Hours</h3>
+                    <p>Monday - Friday: 5:00 AM - 11:00 PM</p>
+                    <p>Saturday: 6:00 AM - 10:00 PM</p>
+                    <p>Sunday: 7:00 AM - 9:00 PM</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Fitness Street, Health City, HC 12345</p>
+                    <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                    <p><i class="fas fa-envelope"></i> info@fitlifegym.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 FitLife Gym. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
